@@ -2,8 +2,9 @@
 import os
 import discord
 from discord import app_commands
+from chambers import Chambers
 
-VERSION = "0.1.0-lab"
+VERSION = "0.2.0-lab-preview"
 def required_id(name):
     value = os.environ.get(name, "").strip()
     if not value.isascii() or not value.isdecimal() or not 0 < int(value) < 2**64:
@@ -44,17 +45,10 @@ def main():
     async def ping(interaction: discord.Interaction):
         await interaction.response.send_message("The Alchemist is online. 🧪", ephemeral=True)
 
-    @tree.command(name="council", description="Open the Laboratory status panel", guild=guild)
+    @tree.command(name="council", description="Open the Laboratory Council Chambers", guild=guild)
     async def council(interaction: discord.Interaction):
-        embed = discord.Embed(
-            title="The Alchemist | Laboratory",
-            description="Where madness meets methodology.\n\nConnectivity bootstrap only. Council features are not yet deployed.",
-            color=0x663399,
-        )
-        embed.add_field(name="Environment", value="Laboratory")
-        embed.add_field(name="Version", value=VERSION)
-        embed.add_field(name="AI", value="Disabled")
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        view = Chambers(interaction.user.id, guild_id, VERSION)
+        await interaction.response.send_message(embed=view.home_embed(), view=view, ephemeral=True)
 
     client.run(token)
 
