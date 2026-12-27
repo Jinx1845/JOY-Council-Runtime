@@ -1,7 +1,7 @@
 # Laboratory preview 0.2.0
 Development branch only. No production deployment.
 
-Implemented: private /council menu, four original synthetic practice scenarios, choice-specific debriefs, next/replay/home navigation, owner/guild component restriction, clear status display. No AI requests, no persistent player records or XP, no real game data.
+Implemented: private /council menu, six technical synthetic practice scenarios (rally capacity, rein assignments, point differential, relocation reserves, conditional buffs, upgrade costs), choice-specific debriefs, next/replay/home navigation, owner/guild component restriction, clear status display. No AI requests, no persistent player records or XP, no real game data. All quantities and mechanics assumptions are labeled training fixtures; leadership must validate real game mechanics before scored publication.
 
 Review requirements: confirm practice content with leadership before making it scored. This does not fulfill the full Gambit academy or Council Chambers acceptance criteria. V5 recovery/audit remains outstanding.
 
