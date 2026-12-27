@@ -57,10 +57,10 @@ class Chambers(discord.ui.View):
         self.add_button("Return to Chambers", self.return_home)
         embed = panel("Laboratory | Development status",
             f"**Version:** {self.version}\n"
-            "**Playable:** Four original practice drills with feedback.\n"
+            f"**Playable:** {len(SCENARIOS)} technical practice drills with feedback.\n"
             "**Not deployed:** Scored progression, leaderboards, live general catalog, "
             "comparison engine, battlefield planning and AI.\n"
-            "No game statistics or private alliance intelligence included.")
+            "All numeric inputs are synthetic training fixtures, not verified live-game statistics.")
         await interaction.response.edit_message(embed=embed, view=self)
 
     async def start(self, interaction):
@@ -76,7 +76,7 @@ class Chambers(discord.ui.View):
         embed = panel(f"The Jester's Gambit | {scenario.title}",
             f"**{scenario.discipline} • Practice {self.index + 1}/{len(SCENARIOS)}**\n\n"
             f"{scenario.situation}\n\nChoose your response below.")
-        embed.set_footer(text="Draft training content • no XP or leaderboard impact")
+        embed.set_footer(text="Hypothetical training data • draft content • no XP")
         await interaction.response.edit_message(embed=embed, view=self)
 
     def choice_handler(self, key, index):
@@ -103,7 +103,7 @@ class Chambers(discord.ui.View):
             self.add_button("Practice again", self.start, discord.ButtonStyle.primary)
             self.add_button("Return to Chambers", self.return_home)
             await interaction.response.edit_message(
-                embed=panel("Practice complete", "Four tactical scenarios completed.\n"
+                embed=panel("Practice complete", f"{len(SCENARIOS)} tactical scenarios completed.\n"
                             "No XP has been awarded in this unscored preview.", GOLD), view=self)
         else:
             self.index += 1
