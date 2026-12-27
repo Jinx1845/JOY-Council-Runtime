@@ -17,6 +17,12 @@ class GambitTests(unittest.TestCase):
                     self.assertTrue(c.feedback.strip())
                     self.assertEqual(feedback_for(s.key, i), (c, s.lesson))
 
+    def test_technical_scenario_coverage_and_answer_positions(self):
+        self.assertEqual(len(SCENARIOS), 6)
+        positions = [next(i for i, c in enumerate(s.choices) if c.preferred) for s in SCENARIOS]
+        self.assertEqual(positions, [1, 0, 2, 0, 2, 1])
+        self.assertEqual(len({s.discipline for s in SCENARIOS}), 6)
+
     def test_unknown_scenario(self):
         with self.assertRaises(ValueError):
             feedback_for("missing", 0)
